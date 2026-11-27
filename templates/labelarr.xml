@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>labelarr</Name>
+  <Repository>ghcr.io/nullable-eth/labelarr:latest</Repository>
+  <Registry>https://github.com/nullable-eth/labelarr/pkgs/container/labelarr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <ExtraParams>--user=99:100</ExtraParams>
+  <Support>https://github.com/nullable-eth/labelarr/issues</Support>
+  <Project>https://github.com/nullable-eth/labelarr</Project>
+  <Overview>Adds TMDb keywords to your Plex movies and shows as searchable labels. Created by nullable-eth; this template is community-maintained.</Overview>
+  <Description>Labelarr bridges your Plex libraries with The Movie Database (TMDb) and adds the matching keywords as labels (or genres) in Plex.&#xD;
+&#xD;
+**Requires:** a Plex token and a TMDb read access token.&#xD;
+&#xD;
+**Important:** Labelarr matches items by TMDb ID, which it takes from Plex metadata or from the file/folder path (e.g. a {tmdb-12345} tag in the folder name). Items with no TMDb ID are skipped. The optional Radarr and Sonarr integration lets Labelarr use your *arr apps when matching items.&#xD;
+&#xD;
+Use your server's LAN IP (e.g. http://192.168.1.10:7878) for the Radarr and Sonarr URLs, since container names don't resolve on Unraid's default bridge network.&#xD;
+&#xD;
+This container has no web UI. Check its log to see what it is doing. The optional webhook port is only used if you also set WEBHOOK_ENABLED=true (requires Plex Pass).</Description>
+  <Category>MediaApp:Other Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/NetCaptive/Unraid-Community-Apps/refs/heads/main/templates/labelarr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/NetCaptive/Unraid-Community-Apps/refs/heads/main/icons/labelarr.png</Icon>
+  <ExtraSearchTerms>plex tmdb keywords labels radarr sonarr</ExtraSearchTerms>
+
+  <Config Name="Plex Server" Target="PLEX_SERVER" Default="" Mode="" Description="Hostname or IP of your Plex server (not localhost)" Type="Variable" Display="always" Required="true"></Config>
+  <Config Name="Plex Port" Target="PLEX_PORT" Default="32400" Mode="" Description="Plex server port" Type="Variable" Display="always" Required="true">32400</Config>
+  <Config Name="Plex Token" Target="PLEX_TOKEN" Default="" Mode="" Description="Plex authentication token" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="TMDb Read Access Token" Target="TMDB_READ_ACCESS_TOKEN" Default="" Mode="" Description="TMDb API read access token" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Plex Requires HTTPS" Target="PLEX_REQUIRES_HTTPS" Default="false" Mode="" Description="Set to true if your Plex server only accepts secure connections" Type="Variable" Display="always" Required="false">false</Config>
+  <Config Name="Process Timer" Target="PROCESS_TIMER" Default="1h" Mode="" Description="How often to run, e.g. 30m, 2h, 24h" Type="Variable" Display="always" Required="false">1h</Config>
+  <Config Name="Process all movie libraries" Target="MOVIE_PROCESS_ALL" Default="true" Mode="" Description="Process every movie library" Type="Variable" Display="always" Required="false">true</Config>
+  <Config Name="Process all TV libraries" Target="TV_PROCESS_ALL" Default="true" Mode="" Description="Process every TV library" Type="Variable" Display="always" Required="false">true</Config>
+  <Config Name="Use Radarr" Target="USE_RADARR" Default="false" Mode="" Description="Enable Radarr integration (also set Radarr URL and API Key)" Type="Variable" Display="always" Required="false">false</Config>
+  <Config Name="Radarr URL" Target="RADARR_URL" Default="" Mode="" Description="Radarr base URL, e.g. http://192.168.1.10:7878" Type="Variable" Display="always" Required="false"></Config>
+  <Config Name="Radarr API Key" Target="RADARR_API_KEY" Default="" Mode="" Description="Radarr, then Settings, General, Security, API Key" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Use Sonarr" Target="USE_SONARR" Default="false" Mode="" Description="Enable Sonarr integration (also set Sonarr URL and API Key)" Type="Variable" Display="always" Required="false">false</Config>
+  <Config Name="Sonarr URL" Target="SONARR_URL" Default="" Mode="" Description="Sonarr base URL, e.g. http://192.168.1.10:8989" Type="Variable" Display="always" Required="false"></Config>
+  <Config Name="Sonarr API Key" Target="SONARR_API_KEY" Default="" Mode="" Description="Sonarr, then Settings, General, Security, API Key" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/labelarr" Mode="rw" Description="Persistent data (processing state and exports)" Type="Path" Display="always" Required="true">/mnt/user/appdata/labelarr</Config>
+  <Config Name="Data Directory" Target="DATA_DIR" Default="/data" Mode="" Description="Where Labelarr stores its state inside the container. Leave as /data to keep it on the Data path." Type="Variable" Display="advanced" Required="false">/data</Config>
+  <Config Name="Webhook Enabled" Target="WEBHOOK_ENABLED" Default="false" Mode="" Description="Process new media immediately via Plex webhooks (requires Plex Pass)" Type="Variable" Display="advanced" Required="false">false</Config>
+  <Config Name="Webhook Port" Target="9090" Default="9090" Mode="tcp" Description="Webhook listener port. Only used when Webhook Enabled is true." Type="Port" Display="advanced" Required="false">9090</Config>
+</Container>
