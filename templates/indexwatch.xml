@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>indexwatch</Name>
+  <Repository>ghcr.io/electrobento/indexwatch:latest</Repository>
+  <Registry>https://github.com/electrobento/indexwatch/pkgs/container/indexwatch</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/electrobento/indexwatch/issues</Support>
+  <Project>https://github.com/electrobento/indexwatch</Project>
+  <Overview>Find out which of your Usenet indexers actually earn their keep. IndexWatch watches your Radarr and Sonarr grabs, asks them to search again after each grab (5 minutes and 24 hours by default), records what every indexer offered, and flags indexers as decisive, redundant or candidates to cancel. Includes joint-redundancy analysis, a searchable grab history and anonymised CSV export.&#13;
+&#13;
+IMPORTANT: IndexWatch is for your home network only. It has a single shared password, no HTTPS and no two-factor sign-in, and it stores your Radarr/Sonarr API keys in plain text. Do not port-forward it or expose it to the internet; use a VPN to reach it remotely.&#13;
+&#13;
+Requires Radarr and/or Sonarr with each indexer added as its own entry (via Prowlarr, NZBHydra2 "one entry per indexer", or directly). All configuration is done in the web UI; no environment variables are needed.&#13;
+&#13;
+This template is community-maintained and is not affiliated with the IndexWatch author (electrobento). Upstream is licensed GPL-3.0-only.</Overview>
+  <Description>Find out which Usenet indexers are worth keeping. Watches your Radarr/Sonarr grabs, compares what each indexer offered, and flags redundant ones. Home-network only.</Description>
+  <Category>MediaApp:Other Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/NetCaptive/Unraid-Community-Apps/refs/heads/main/templates/indexwatch.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/NetCaptive/Unraid-Community-Apps/refs/heads/main/icons/indexwatch.png</Icon>
+  <ExtraSearchTerms>usenet indexer nzb radarr sonarr prowlarr nzbhydra redundant indexers analytics</ExtraSearchTerms>
+  <Config Name="WebUI Port" Target="8080" Default="8088" Mode="tcp" Description="Web interface port. Container listens on 8080; 8088 is the upstream default host port. LAN access only, never expose to the internet." Type="Port" Display="always" Required="true" Mask="false">8088</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/indexwatch" Mode="rw" Description="SQLite database (indexwatch.db), settings, Radarr/Sonarr API keys (plain text), password hash and webhook token. Treat like a password file." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/indexwatch</Config>
+</Container>
